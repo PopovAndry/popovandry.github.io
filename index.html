@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andrii Popov portfolio</title>
-<meta name="claude:search" content="Portfolio of a web developer who makes WordPress tools, playable ads and motion effects. Visitors play two HTML5 mini-games, switch between six live PixiJS effects and replay a recorded run of the Site Factory plugin building a real estate site. Bold magenta, turquoise and plum sections with a live garden scene.">
+<meta name="claude:search" content="Portfolio of a web developer who makes WordPress tools, playable ads and motion effects. Visitors open a page with twelve playable ads, switch between six live PixiJS effects and replay a recorded run of the Site Factory plugin building a real estate site. Bold magenta, turquoise and plum sections with a live garden scene.">
 <meta name="description" content="Andrii Popov: Site Factory for WordPress, playable HTML5 ads and live motion effects you can try on the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:32
 <h1>I build WordPress tools, playable ads and motion</h1>
 <p>Web developer with more than 20 years in websites and interactive content. I direct AI coding agents, test what they make and accept it only when it works.</p>
 <p>The scene here is live code, not a video. Pick another effect.</p>
-<div class="row"><a class="btn" href="#factory">See Site Factory</a><a class="btn line" href="#games">Play the ads</a></div>
+<div class="row"><a class="btn" href="#factory">See Site Factory</a><a class="btn line" href="https://popovandry.github.io/playable-ads/">Play the ads</a></div>
 </div><div>
 <div class="stage"><iframe id="fx" src="fx.html#122" title="Live motion effect"></iframe></div>
 <div class="pick" id="pick" role="group" aria-label="Choose an effect"></div>
@@ -77,8 +77,8 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:32
 <a class="btn" href="https://github.com/PopovAndry/crocoblock-site-factory-system">Read the code on GitHub</a></div>
 </div></section>
 <section class="band plum" id="games"><div class="in">
-<div class="head"><h2>Playable ads you can try here</h2><p>Small HTML5 games that sell a product with one or two gestures. Both are my own concepts for invented brands, not client campaigns.</p></div>
-<div class="games" id="list"></div></div></section>
+<div class="head"><h2>Playable ads you can try here</h2><p>Twelve HTML5 games that sell a product with one or two gestures. They are my own concepts for invented brands, not client campaigns.</p><p><a class="btn" href="https://popovandry.github.io/playable-ads/">Play the twelve games</a></p></div>
+</div></section>
 <section class="band" id="about"><div class="in exp"><div class="text"><h2>Experience</h2><p style="color:var(--soft)">Tools I use: PHP, JavaScript, SCSS, Gutenberg blocks, JetEngine, Elementor, PixiJS, Adobe Animate, Claude Code and Codex.</p></div>
 <ul><li><h3>PlayableStore, playable ads developer</h3><p>Since October 2026. Interactive HTML5 ads with animation in PixiJS and Adobe Animate.</p></li>
 <li><h3>Crocoblock, frontend developer</h3><p>6 years 9 months. Gutenberg block for recommended posts, a plugin that shows JetFormBuilder releases from GitHub, support of the company websites.</p></li>
@@ -89,10 +89,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:32
 <div class="row"><a class="btn" href="https://www.fiverr.com/wildvector">Write to me on Fiverr</a><a class="btn line" href="https://github.com/PopovAndry">GitHub: PopovAndry</a></div>
 <p class="small">AI tools helped make the code, images and sounds on this page.</p></div></footer>
 <script>{
-// To add a work: put one more line in GAMES or FX.
-const GAMES=[
-{t:'Ice pop',d:'Drop fruit in the snow, freeze it with a swipe, pull the stick. The end card shows the ice pop the player made.',m:'PixiJS and GSAP. Portrait and landscape.',src:'play/ice-pop.html',img:'img/ice-1.webp',alt:'An ice pop shape in snow with fruit around it'},
-{t:'Pack & Snap',d:'Drag the perfume into the box, the lid folds and a gold seal snaps on. Amber changes the whole scene.',m:'PixiJS. One 505 KB file, no network requests.',src:'play/pack-and-snap.html',img:'img/pack-1.webp',alt:'A green perfume bottle beside an open gift box'}];
+// To add a work: put one more line in FX.
 const FX=[[122,'Lotus','The bud opens petal by petal and the product rises from it.'],[139,'Paper world','A flat card lies down and a small world stands up from its folds. Drag to turn it.'],[124,'Day and night','A whole day passes over the product: sun, sunset, moon and fireflies.'],[121,'Butterfly','It flies behind the bottle, lands on the cap and breathes with its wings.'],[50,'Fireworks','Sparks slow down in the air, cool and fall. Their light touches the water.'],[106,'Petals','Seven petal shapes, each with its own way of flying. Tap to blow on them.']];
 const HOMES=[['apartment-1','$245,000','Turquoise View Apartment'],['house-1','$520,000','Holosiivskyi Family House'],['apartment-2','$310,000','Podil Heritage Loft'],['apartment-3','$155,000','Darnytskyi Lakeview Apartment'],['commercial-1','$2,600 a month','Solomianskyi Business Office'],['house-2','$430,000','Solomianskyi Townhouse']];
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,7 +101,4 @@ $('run').onclick=async()=>{if(calm)return;$('run').disabled=true;li.forEach(x=>x
 const count=(x,ms)=>new Promise(r=>{const a=performance.now(),n=+x.dataset.n,f=t=>{const k=Math.min(1,(t-a)/ms);x.textContent=Math.round(n*k);k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
 await wait(500);li[0].className='ok';await wait(600);li[1].className='ok';await count(num[1],600);li[2].className='ok';count(num[0],1500);count(num[2],1500);for(const f of fig){f.className='';await wait(260)}li[3].className='ok';await count(num[3],1000);li[4].className='ok';$('run').disabled=false};
 if(calm)$('run').hidden=true;
-$('list').innerHTML=GAMES.map(g=>`<article class="game"><div class="phone"><img loading="lazy" src="${g.img}" alt="${g.alt}"><button class="btn" type="button">Play the ad</button></div><div class="t"><h3>${g.t.replace('&','&amp;')}</h3><p>${g.d}</p><p class="small">${g.m}</p><p class="small" aria-live="polite"></p></div></article>`).join('');
-const art=[...$('list').children];art.forEach((a,i)=>a.querySelector('button').onclick=e=>{const f=document.createElement('iframe');f.src=GAMES[i].src;f.title=GAMES[i].t;f.allow='autoplay';e.target.replaceWith(f);a.f=f});
-addEventListener('message',e=>{if(e.data!=='cta')return;const a=art.find(a=>a.f&&a.f.contentWindow===e.source);if(a)a.querySelector('[aria-live]').textContent='In a live ad, this button opens the store page.'});
 }</script></body></html>
